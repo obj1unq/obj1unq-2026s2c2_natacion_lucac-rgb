@@ -1,4 +1,7 @@
-import natacion.*
+import estudiantes.*
+import cursos.*
+import docentes.*
+import estilos.*
 
 // Aclaraciones!
 //
@@ -24,23 +27,25 @@ import natacion.*
 describe "natacion" {
 
 
-  //const debi = una docente básica que no es guardavida
-  //const isa = un docente básico que sí es guardavida
-  //const nico = un docente dedicado al estilo pecho que no es guardavida
-  //const mara = una docente externa que no es guardavida y acepta hasta 2 estudiantes menores de 13 años por curso
+  const debi = new DocenteBasico (esGuardavida = false) 
+  const isa = new DocenteBasico (esGuardavida = true)
+  const nico = new DocenteDedicado (esGuardavida = false, estiloDedicado = pecho) 
+  const mara = new DocenteExterno (esGuardavida = false, cupoMaximoDeEstudiantesMenores = 2, estudiantesMenores = #{})
 
-  //const milena = Una estudiante de edad 10 que domina los estilos croll y pecho
-  //const rodrigo = Un estudiante de edad 9 domina los estilos mariposa y pecho
-  //const matilda = Un estudiante de edad 9 que domina los estilos croll y pecho
-  //const elias = Un estudiante de edad 15 que no domina ningún estilo
-  //const camilo = Un estudiante de edad 16 que domina los estilos croll, pecho y espalda
-  //const juana = Una estudiante de edad 16 que domina el estilo croll
+  const milena = new Estudiante (edad = 10, estilosQueDomina = #{croll, pecho}) 
+  const rodrigo = new Estudiante (edad = 9, estilosQueDomina = #{mariposa, pecho}) 
+  const matilda = new Estudiante (edad = 9, estilosQueDomina = #{croll, pecho}) 
+  const elias = new Estudiante (edad = 15, estilosQueDomina = #{})
+  const camilo = new Estudiante (edad = 16, estilosQueDomina = #{croll, pecho, espalda})  
+  const juana = new Estudiante (edad = 16, estilosQueDomina = #{croll}) 
 
-  // const martes = Un curso base que tiene a debi como docente, el cupo máximo es 3 y tiene como inscriptos a milena y rodrigo
-  // const jueves = Un curso base que tiene a isa como docente, el cupo máximo es 3 y tiene inscriptos a milena y rodrigo
-  // const viernes = Un curso base que tiene a nico como docente, el cupo máximo es 3 y tiene inscripto a milena y rodrigo
-  // const colonia = Un curso escuela de niños que tiene a debi como docente, el cupo máximo es 3 y tiene inscriptos a milena y rodrigo
-  // const rehabilitacion = un curso terapéutico que tiene a mara como docente, el cupo máximo es 4, y tiene inscriptos a milena y camilo. Para el punto 2, la recaudacion bruta es de 300
+  const martes = new CursoBase (docente = debi, cupo = 3, estudiantes = #{milena, rodrigo})
+  const jueves = new CursoBase (docente = isa, cupo = 3, estudiantes = #{milena, rodrigo})    
+  const viernes = new CursoBase (docente = nico, cupo = 3, estudiantes = #{milena, rodrigo})  
+  const colonia = new CursoEscuelitaNiños (docente = debi, cupo = 3, estudiantes = #{milena, rodrigo})
+  const rehabilitacion = new CursoTerapeutico (docente = mara, cupo = 4, estudiantes = #{milena, camilo})
+
+  // Para el punto 2, la recaudacion bruta es de 300
 
   //const toninas = Es una escuela que tiene 1000 de dinero guardado y dicta los cursos martes, jueves, viernes, colonia y rehabilitacion
 
