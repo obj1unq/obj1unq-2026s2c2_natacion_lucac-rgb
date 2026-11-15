@@ -1,39 +1,44 @@
 import estilos.*
 
-class Docente {
+class DocenteBasico {
 
     var property esGuardavida
 
-    method estaHabilitadoPara(estudiante) 
+    method estaHabilitadoPara(estudiante) = true
+
+    method honorariosQueCorresponden(curso) = 20 + curso.recaudacionBruta() * self.porcentajeQueCorresponde() + self.extra(curso)
+
+    method porcentajeQueCorresponde() = 0.1
+
+    method extra(unCurso) = 0
 
 }
 
-class DocenteDedicado inherits Docente {
+class DocenteDedicado inherits DocenteBasico {
 
     var property estiloDedicado 
 
-    override method estaHabilitadoPara(estudiante) = estudiante.dominaElestilo(estiloDedicado)
+    override method estaHabilitadoPara(estudiante) = estudiante.dominaElEstilo(estiloDedicado)
+
+    override method porcentajeQueCorresponde() = 0.15
 
 }
 
-class DocenteExterno inherits Docente {
+class DocenteExterno inherits DocenteBasico {
 
-    var property estudiantesMenores
+    var property estudiantesMenores 
     var property cupoMaximoDeEstudiantesMenores 
 
     override method estaHabilitadoPara(estudiante) {
-        if (estudiante.esMenor()){
+      return  if (estudiante.esMenor()){
             self.puedeInscribirseElEstudianteMenor() 
         } else {
             true 
         }
     }
     
-    method puedeInscribirseElEstudianteMenor() = estudiantesMenores.size() < cupoMaximoDeEstudiantesMenores
-}
+    method puedeInscribirseElEstudianteMenor() = estudiantesMenores.size() <= cupoMaximoDeEstudiantesMenores
 
-class DocenteBasico inherits Docente {
-
-    override method estaHabilitadoPara(estudiante) = true
+    override method extra(_curso) = _curso.estudiantes().size() * 3
 
 }

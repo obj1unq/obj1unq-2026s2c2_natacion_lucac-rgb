@@ -1,9 +1,18 @@
+import estudiantes.*
+import cursos.*
 
+object pecho {
+    var property descuento = 2
+} 
 
-object pecho {} 
+object espalda {
+    var property descuento = 1
+}
 
-object espalda {}
+object croll {
+    var property descuento = 2
+}
 
-object croll {}
-
-object mariposa {}
+object mariposa {
+    var property descuento = 3
+}

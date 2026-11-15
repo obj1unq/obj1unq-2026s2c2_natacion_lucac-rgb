@@ -14,7 +14,7 @@ Para que un estudiante pueda inscribirse a un curso, deben cumplirse **todas** l
 - **No estar ya inscripto** en el curso.
 - Que el curso tenga **vacantes disponibles** (la cantidad de inscriptos debe ser menor al cupo máximo).
 - Que el **docente asignado** esté habilitado para dictar clases al estudiante en ese curso:
-  - Un **docente dedicado** a un estilo puede dictar clases solo a estudiantes que dominen dicho estilo.
+  - Un **docente dedicado** a un estilo puede dictar clases solo a estudiantes que dominen dicho estilo. 
   - Un **docente externo** tiene un **límite máximo de estudiantes menores de 13 años por curso**.  Este límite es un número específico configurado para cada docente externo. Puede tener inscriptos mayores a 13 sin restricciones.
   - Hay **docentes básicos** que pueden dictar clases a cualquier estudiante.
 

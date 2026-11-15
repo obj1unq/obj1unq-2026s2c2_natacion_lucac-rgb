@@ -8,10 +8,15 @@ class Estudiante {
     var property edad 
 
     method inscribirEstudianteEn(curso){
-
         self.validarInscripcionA(curso)
-        curso.inscribirEstudiante()
+        curso.inscribirEstudiante(self)
+    }
 
+    method puedeInscribirseA(curso){
+       return  !curso.estaIncriptoElEstudiante(self) &&
+                curso.hayVacantesDisponibles() &&
+                curso.elDocenteACargoEstaHabilitadoPara(self) &&
+                curso.cumpleConLosObjetivosElEstudiante(self)
     }
 
     method validarInscripcionA(unCurso){
@@ -22,7 +27,7 @@ class Estudiante {
     }
 
     method validarEstudianteNoEstaTodaviaEn(_curso){
-        if (_curso.estaIncriptoEEstudiante(self)) {
+        if (_curso.estaIncriptoElEstudiante(self)) {
             self.error("El estudiante ya esta inscripto")
         }
     }
@@ -45,10 +50,15 @@ class Estudiante {
         }
     }
 
-    method dominaAlMenosUnEstiloRelajante() = self.dominaElEstilo(pecho) || self.dominaElEstilo(espalda)
+    method dominaAlmenosUnEstilo() = ! estilosQueDomina.isEmpty()
+
+    method dominaAlmenosUnEstiloRelajante() = (self.dominaElEstilo(pecho) || self.dominaElEstilo(espalda))
 
     method dominaElEstilo(estilo) = estilosQueDomina.contains(estilo)
 
-    method esMenor() = edad < 13
+    method esMenor() = edad <= 13
+
+    method descuentoQueCorresponde() = estilosQueDomina.sum({es => es.descuento()})
 
 }
+//   >  <
