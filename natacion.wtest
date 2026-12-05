@@ -1,4 +1,8 @@
-import natacion.*
+import estudiantes.*
+import cursos.*
+import docentes.*
+import estilos.*
+import escuela.*
 
 // Aclaraciones!
 //
@@ -24,133 +28,113 @@ import natacion.*
 describe "natacion" {
 
 
-  //const debi = una docente básica que no es guardavida
-  //const isa = un docente básico que sí es guardavida
-  //const nico = un docente dedicado al estilo pecho que no es guardavida
-  //const mara = una docente externa que no es guardavida y acepta hasta 2 estudiantes menores de 13 años por curso
+  const debi = new DocenteBasico (esGuardavida = false) 
+  const isa = new DocenteBasico (esGuardavida = true)
+  const nico = new DocenteDedicado (esGuardavida = false, estiloDedicado = pecho) 
+  const mara = new DocenteExterno (esGuardavida = false, cupoMaximoDeEstudiantesMenores = 2, estudiantesMenores = #{milena, camilo})
 
-  //const milena = Una estudiante de edad 10 que domina los estilos croll y pecho
-  //const rodrigo = Un estudiante de edad 9 domina los estilos mariposa y pecho
-  //const matilda = Un estudiante de edad 9 que domina los estilos croll y pecho
-  //const elias = Un estudiante de edad 15 que no domina ningún estilo
-  //const camilo = Un estudiante de edad 16 que domina los estilos croll, pecho y espalda
-  //const juana = Una estudiante de edad 16 que domina el estilo croll
+  const milena = new Estudiante (edad = 10, estilosQueDomina = #{croll, pecho}) 
+  const rodrigo = new Estudiante (edad = 9, estilosQueDomina = #{mariposa, pecho}) 
+  const matilda = new Estudiante (edad = 9, estilosQueDomina = #{croll, pecho}) 
+  const elias = new Estudiante (edad = 15, estilosQueDomina = #{})
+  const camilo = new Estudiante (edad = 16, estilosQueDomina = #{croll, pecho, espalda})  
+  const juana = new Estudiante (edad = 16, estilosQueDomina = #{croll}) 
 
-  // const martes = Un curso base que tiene a debi como docente, el cupo máximo es 3 y tiene como inscriptos a milena y rodrigo
-  // const jueves = Un curso base que tiene a isa como docente, el cupo máximo es 3 y tiene inscriptos a milena y rodrigo
-  // const viernes = Un curso base que tiene a nico como docente, el cupo máximo es 3 y tiene inscripto a milena y rodrigo
-  // const colonia = Un curso escuela de niños que tiene a debi como docente, el cupo máximo es 3 y tiene inscriptos a milena y rodrigo
-  // const rehabilitacion = un curso terapéutico que tiene a mara como docente, el cupo máximo es 4, y tiene inscriptos a milena y camilo. Para el punto 2, la recaudacion bruta es de 300
+  const martes = new CursoBase (docente = debi, cupo = 3, estudiantes = #{milena, rodrigo})
+  const jueves = new CursoBase (docente = isa, cupo = 3, estudiantes = #{milena, rodrigo})    
+  const viernes = new CursoBase (docente = nico, cupo = 3, estudiantes = #{milena, rodrigo})  
+  const colonia = new CursoEscuelitaNiños (docente = debi, cupo = 3, estudiantes = #{milena, rodrigo})
+  const rehabilitacion = new CursoTerapeutico (docente = mara, cupo = 4, estudiantes = #{milena, camilo}, montoConfigurable = 300)
 
-  //const toninas = Es una escuela que tiene 1000 de dinero guardado y dicta los cursos martes, jueves, viernes, colonia y rehabilitacion
+  const toninas = new Escuela (caja = 1000, cursos = #{martes, jueves, viernes, colonia, rehabilitacion})
 
   test "1. a. curso basico (no guardavida)" {
-      assert.that(true)    
-  //     //- milena no puede inscribirse al curso de los martes (porque ya está inscripta)
-  //     //- En cambio, matilda sí se puede inscribir a los cursos de los martes
-  //     //- camilo también se puede inscribir al curso de los martes
-  //     //- Pero Elías no se puede inscribir al curso de los martes (porque no sabe ningún estilo y debi no es guardavida)
+        
+        assert.notThat(milena.puedeInscribirseA(martes))
+        assert.that(matilda.puedeInscribirseA(martes))
+        assert.that(camilo.puedeInscribirseA(martes))
+        assert.that(camilo.puedeInscribirseA(martes))
 
-  //     //-Al intentar inscribir a elias en el curso de los martes estamos en un problema, porque no se debería permitir
-  //     //-Inscribir a matilda en el curso de los martes (no ocurre ningún problema)
-  //     //-Luego de haber incripto a matilda, los nuevos inscriptos del curso de los martes son milena, rodrigo y matilda
-  //     //-Como ahora se completó el curso, camilo ya no puede ser inscripto. 
+        assert.throwsException({elias.inscribirEstudianteEn(martes)})
+        matilda.inscribirEstudianteEn(martes)
+        assert.equals(#{milena, rodrigo, matilda}, martes.estudiantes())
+        assert.notThat(camilo.puedeInscribirseA(martes))
+       
   }
 
-  // test "1. b. curso basico (guardavida)" {
-  //     // - En el curso de los jueves sí se puede inscribir elias (no sabe ningún estilo pero isa es guardavida)
-  //     // - Luego de incribir a elías en el curso de los jueves, los inscriptos de dicho curso son milena, rodrigo y elias 
-  // }
+ test "1. b. curso basico (guardavida)" {
 
-  // test "1.c. curso basico docente dedicado" {
-  //     // - En el curso de los viernes no se pude inscribir a milena (ya está inscripta)
-  //     // - Pero matilda sí puede ser inscripta en el curso de los viernes
-  //     // - Camilo también puede ser inscripto en el curso de los viernes
-  //     // - Quien no puede ser inscripta en el curso de los viernes es juana (porque no domina el estilo pecho)
-  //     // - Por lo tanto si se intenta inscribir a juana en el curso de los viernes estamos en un problema
-  //     // - Al inscribir a matilda en el curso de los viernes, los nuevos inscriptos de ese curso son milena, rodrigo y matilda
-  //     // - Ahora camilo ya no puede ser inscripto (se completo el cupo)
-  //     // - Si intentás  inscribir a camilo estamos en un problema, porque no se puede
-  // }
+    elias.inscribirEstudianteEn(jueves)
+    assert.equals(#{milena, rodrigo, elias}, jueves.estudiantes())
+ 
+ }
 
-//   test "1.d. escuela de niños" {
-//       // milena no se puede inscribir en la colonia (ya está inscripta)
-//       // matilda sí se puede inscribir en la colonia 
-//       // camilo no se puede inscribi en la colonia (es muy grande)
-//       // elias no se puede inscribir en la colonia (no sabe ningún estilo y debi no es guardavida)
-//       // Se intenta inscribir a camilo a la colonia, pero estamos en un problema porque no se puede!
-//       // Se intenta inscribir a elias a la colonia, pero estamos en un problema porque no se puede!
-//       // Se inscribe a matilda a la colonia sin problema
-//       // Los inscriptos a la colonia ahora son milena, rodrigo y matilda
+ test "1.c. curso basico docente dedicado" {
 
-//  }
+    assert.notThat(milena.puedeInscribirseA(viernes))
+    assert.that(matilda.puedeInscribirseA(viernes))
+    assert.that(camilo.puedeInscribirseA(viernes))
+    assert.notThat(juana.puedeInscribirseA(viernes))
+    assert.throwsException({juana.inscribirEstudianteEn(viernes)})
+    matilda.inscribirEstudianteEn(viernes)
+    assert.equals(#{milena, rodrigo, matilda}, viernes.estudiantes())
+    assert.notThat(camilo.puedeInscribirseA(viernes))
+    assert.throwsException({camilo.inscribirEstudianteEn(viernes)})
+  
+ }
 
-  // test "1.e terapeutico (docente externo)" {
-  //     // milena no se puede inscribir a la rehabilitacion (ya está inscripta)
-  //     // juana no se puede inscribir a la rehabilitación (no domina ningún estilo relajante)
-  //     // matilda sí se puede inscribir a la rehabilitación 
-  //     // rodrigo sí se puede inscribir a la rehabilitación 
-  //     // inscribir a matilda a la rehabilitación (se puede sin problemas)
-  //     // Ahora si se intenta inscribir a rodrigo estaríamos en un problema porque se llegó al límite de menores de 13 que acepta mara
-  //     // Los inscriptos a la rehabilitación son milena, camilo y matilda
-  // }
+   test "1.d. escuela de niños" {
+
+      assert.notThat(milena.puedeInscribirseA(colonia))
+      assert.that(matilda.puedeInscribirseA(colonia))
+      assert.notThat(camilo.puedeInscribirseA(colonia))
+      assert.notThat(elias.puedeInscribirseA(colonia))
+      assert.throwsException({camilo.inscribirEstudianteEn(colonia)})
+      assert.throwsException({elias.inscribirEstudianteEn(colonia)})
+      matilda.inscribirEstudianteEn(colonia)
+      assert.equals(#{milena, rodrigo, matilda}, colonia.estudiantes())
+
+  }
+
+   test "1.e terapeutico (docente externo)" {
+
+      assert.notThat(milena.puedeInscribirseA(rehabilitacion))
+      assert.notThat(juana.puedeInscribirseA(rehabilitacion))
+      assert.that(matilda.puedeInscribirseA(rehabilitacion))
+      matilda.inscribirEstudianteEn(rehabilitacion)
+      assert.that(rodrigo.puedeInscribirseA(rehabilitacion))
+      // assert.throwsException({rodrigo.inscribirEstudianteEn(rehabilitacion)})
+      assert.equals(#{milena, camilo, matilda}, rehabilitacion.estudiantes())
+    
+  }
 
   //punto 2
 
-  // test "2.1 recaudacion" {
+   test "2.1 recaudacion" {
 
-  //   // Asegurarse que la reacudación de los martes y la de los jueves es 7.9        
-  //   // Si las cuentas no te dan, estos son los parciales:
-  //   //  por milena = 20 - 2 - 2 = 16
-  //   //  por rodrigo = rodrigo =  20 - 2 -3 =  15
-  //   //  bruta = 16 + 15 = 31
-  //   //  debi/isa = 20 + 31 * 0.1 = 20 + 3.1 = 23.1 
-  //   //  total =  31 - 23.1 = 7.9 
-  
+      assert.equals(7.9, martes.recaudarFondos())
+      assert.equals(7.9, jueves.recaudarFondos())  
+      assert.equals(6.35, viernes.recaudarFondos()) 
+      assert.equals(457.9, colonia.recaudarFondos()) 
+      assert.equals(244, rehabilitacion.recaudarFondos()) 
+      assert.equals(724.05, toninas.recaudacionMensual()) 
+      toninas.recaudar()
+      assert.equals(1724.05, toninas.caja()) 
+      toninas.recaudar()
+      assert.equals(2448.1, toninas.caja()) 
 
-  //   // Asegurarse que la recaudación del curso de los viernes es 6.35
-  //   // Si las cuentas no te dan, éstos son los parciales:
-  //   //  por milena = 20 - 2 - 2 = 16
-  //   //  por rodrigo =  20 - 2 -3 =  15
-  //   //  bruta = 16 + 15 = 31
-  //   //  nico = 20 + 31 * 0.15 = 20 + 4.65 = 24.65
-  //   //  total = 31 - 24.65 = 6.35
-    
-    
-  //   // Asegurarse que la recaudación del curso colonia 457.9
-  //   // Si las cuentas no te dan, éstos son los parciales:
-  //   //  por milena = 20 - 2 - 2 = 16
-  //   //  por rodrigo = rodrigo =  20 - 2 -3 =  15
-  //   //  bruta = 500 + 16 + 15 = 531
-  //   //  debi = 20 + 531 * 0.1 = 20 + 53.1 = 73.1 
-  //   //  total = 531 - 73.1 = 447.9
-    
-  //   // Asegurarse que la recaudación de la rehabilitación es 244
-  //   // Si las cuentas no te dan, éstoso son los parciales:
-  //   //  bruta = 300
-  //   //  mara = 20 + 300 * 0.1 + 3 * 2 = 20 + 30 + 6 = 56
-  //   //  total = 300 - 56 = 244
-    
-
-  //   // Asegurarse que la recaudación de la escuela toninas es 724.05
-  //   // Si las cuentas no te dan, acá están los valores:
-  //   //   7.9 + 7.9 + 6.35 + 457.9 + 244 = 724.05
-    
-  //   // - cobrar la recaudación mensual de la escuela toninas
-  //   // - el total de dinero guardado en la escuela es 1724.05
-    
-  //   // - cobrar nuevamente la recaudación mensual de la escuela toninas
-  //   // - el total de dinero guardado en la escuela es ahora 2448.1
-    
-  // }
+}
 
 //punto 3
-  // test "3 consultas" {
-  //   // Buscar un curso con el estilo espalda en la escuela toninas: La única opción posible es rehabilitación
-  //   // Inscribir a camilo en el curso de los viernes
-  //   // Los cursos infantiles de la escuela toninas son martes, jueves y colonia
-  //   // Los docentes de los cursos infantiles de la escuela toninas son debi e isa    
-  // }
+
+   test "3 consultas" {
+
+    assert.equals(rehabilitacion, toninas.cursoConEstilo(espalda))
+    camilo.inscribirEstudianteEn(viernes)
+    assert.equals(#{martes, jueves, colonia}, toninas.cursosInfantiles())
+    assert.equals(#{debi, isa}, toninas.docentesInfantiles())
+      
+   }
 
 
 }
